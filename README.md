@@ -30,6 +30,23 @@ The Hillstrom dataset comes from a randomized email marketing experiment. It inc
 
 For this project, the data is treated as a structured tabular dataset with one row per customer, one treatment assignment, and observed post-intervention outcomes.
 
+## Data overview
+
+This dataset contains a small set of customer-level features, a treatment assignment, and a conversion outcome. The available fields are sufficient for a decision-intelligence project because they describe customer history before treatment and the response after treatment.
+
+The key variables are:
+- recency: how recently the customer purchased
+- history_segment: bucketed purchase history
+- history: historical spend
+- mens / womens: treatment assignment indicators
+- zip_code: geography proxy
+- newbie: whether the customer is new
+- channel: customer channel
+- conversion: the outcome variable
+- segment: customer grouping variable
+
+This structure is well suited for uplift-style reasoning because it contains both the intervention and the observed result.
+
 ## How the data supports decision intelligence
 
 The dataset contains customer-level treatment assignments and post-intervention outcomes, which makes it suitable for studying incremental response.

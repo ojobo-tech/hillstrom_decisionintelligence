@@ -1,0 +1,89 @@
+## Business question and decision clarity
+
+This project builds a decision intelligence system that helps a business choose the right intervention for the right customer and estimate the incremental effect of that intervention.
+
+This is a decision intelligence project, not just a prediction task. The aim is to recommend the best intervention for each customer and estimate whether that action creates incremental lift.
+
+In this project, the business is trying to make a better targeting decision:
+
+- send a **“men’s email”**
+- send a **“women’s email”**
+- or send no email at all
+
+The goal is to choose the action that is most likely to improve customer response and business outcome.
+
+## Unit of analysis and treatment
+
+Each row in the dataset represents one customer. The treatment is the marketing intervention assigned to that customer: mens email, womens email, or no email.
+
+This project studies how customer outcomes change under different interventions, which makes it a decision intelligence problem rather than a plain classification problem.
+
+## Outcome window and success definition
+
+The outcome window is the post-intervention period in which customer response is measured.
+
+Success is defined as incremental lift: the intervention should increase the likelihood of a valuable customer response compared with doing nothing. This focuses the project on the effect of an action rather than on response alone.
+
+## How the data was collected and stored
+
+The Hillstrom dataset comes from a randomized email marketing experiment. It includes 64,000 customers who last purchased within twelve months, and each customer was randomly assigned to one of three groups: mens email, womens email, or no email control. Customer outcomes were tracked for two weeks after the campaign.
+
+For this project, the data is treated as a structured tabular dataset with one row per customer, one treatment assignment, and observed post-intervention outcomes.
+
+## How the data supports decision intelligence
+
+The dataset contains customer-level treatment assignments and post-intervention outcomes, which makes it suitable for studying incremental response.
+
+Because the treatment is known and the outcome is observed after the intervention, the project can ask a decision intelligence question: which customers benefit from which action, and how should the business prioritize them?
+
+## What would make the model useful or misleading
+
+The model is useful when it helps a business choose the right intervention for the right customer and improves incremental lift.
+
+It becomes misleading if it is used as a plain response predictor, if it ignores the control group, or if it is presented as proof of causation when it only shows association. The value of the project depends on whether it improves decisions, not just predictions.
+
+## Workflow
+
+1. Load the dataset and inspect the treatment/control structure
+2. Define the business decision and success criteria
+3. Separate pre-intervention features from outcome variables
+4. Explore response patterns across treatment groups
+5. Build and compare decision-oriented modeling approaches
+6. Evaluate whether the model improves ranking and incremental lift
+7. Add explainability and limitations
+8. Deliver the result in a business-friendly dashboard or report
+
+## Deliverables
+
+The project delivers:
+
+- a clear business framing of the intervention problem
+- exploratory analysis of the Hillstrom treatment groups
+- a documented feature boundary and target logic
+- uplift-style or decision-oriented model experiments
+- honest evaluation of weak and strong approaches
+- explainability and business interpretation
+- a final decision-support summary for marketers
+
+## Repository structure
+
+```text
+project-root/
+├── app/
+│   └── streamlit_app.py
+├── data/
+│   ├── raw/
+│   └── processed/
+├── models/
+├── notebooks/
+│   ├── 01_problem_statement_and_data_understanding.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_modeling_and_validation.ipynb
+│   └── 04_explainability_and_decision_logic.ipynb
+├── reports/
+│   ├── figures/
+│   └── writeups/
+├── src/
+│   └── end_to_end_pipeline.py
+├── README.md
+└── requirements.txt

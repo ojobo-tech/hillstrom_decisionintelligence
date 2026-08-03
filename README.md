@@ -91,6 +91,12 @@ pip install -r requirements.txt
 python -m streamlit run app/streamlit_app.py
 ```
 
+For notebook development, install the optional analysis dependencies instead:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
 The workspace lets a marketer filter an eligible audience, review the
 recommended global policy, compare intervention options, inspect business-level
 reasoning, and export a campaign-ready list. It uses the saved Notebook 3
@@ -127,6 +133,18 @@ Each full run writes a serialized evaluation model, validation scores, policy
 comparison, uplift-ranking curve, production audience, and JSON lineage
 manifest. Personalization is promoted only when its lower held-out confidence
 bound clears the configured improvement threshold over the best global policy.
+
+## Deploy on Streamlit Community Cloud
+
+Create a Community Cloud app from this GitHub repository with:
+
+- branch: `main`
+- entrypoint: `app/streamlit_app.py`
+- Python: `3.12`
+
+The root `requirements.txt` contains only the pinned application runtime. No
+secrets are required. Community Cloud will rebuild the app automatically after
+new commits are pushed to `main`.
 
 ## Repository structure
 

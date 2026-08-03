@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Optional local analysis and notebook dependencies.
+jupyter
+matplotlib
+seaborn

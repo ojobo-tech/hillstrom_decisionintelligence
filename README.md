@@ -82,6 +82,24 @@ The project delivers:
 - explainability and business interpretation
 - a final decision-support summary for marketers
 
+## Run the marketer decision workspace
+
+Install the project dependencies and launch Streamlit from the repository root:
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run app/streamlit_app.py
+```
+
+The workspace lets a marketer filter an eligible audience, review the
+recommended global policy, compare intervention options, inspect business-level
+reasoning, and export a campaign-ready list. It uses the saved Notebook 3
+artifacts and does not retrain models or re-evaluate the final holdout.
+
+The operating recommendation is the men's-email global policy. Personalized
+uplift scores are shown only as exploratory evidence because they did not
+reliably outperform that global policy.
+
 ## Repository structure
 
 ```text

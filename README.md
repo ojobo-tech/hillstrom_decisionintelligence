@@ -100,6 +100,34 @@ The operating recommendation is the men's-email global policy. Personalized
 uplift scores are shown only as exploratory evidence because they did not
 reliably outperform that global policy.
 
+## Run the production pipeline
+
+The end-to-end pipeline validates the raw experiment, creates leakage-safe
+features, fits the selected gradient-boosted X-learner, evaluates intervention
+policies on a treatment-aware holdout, applies the confidence-bound deployment
+guardrail, and exports reusable artifacts:
+
+```bash
+python src/end_to_end_pipeline.py
+```
+
+Validate the input contract without fitting a model or writing artifacts:
+
+```bash
+python src/end_to_end_pipeline.py --validate-only
+```
+
+Write a run to a separate destination:
+
+```bash
+python src/end_to_end_pipeline.py --output-dir artifacts/hillstrom_run
+```
+
+Each full run writes a serialized evaluation model, validation scores, policy
+comparison, uplift-ranking curve, production audience, and JSON lineage
+manifest. Personalization is promoted only when its lower held-out confidence
+bound clears the configured improvement threshold over the best global policy.
+
 ## Repository structure
 
 ```text

@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 .streamlit/secrets.toml
 data/raw/.sklift_cache/
+artifacts/
